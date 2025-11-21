@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Game Launcher</title>
+  </head>
+  <body>
+    <button onclick="launchGame()">Play Game</button>
+
+    <script>
+      function launchGame() {
+        // Change this link to your game’s URL
+        const gameUrl = "https://example.com/game";
+
+        // Open a blank tab
+        const w = window.open("about:blank", "_blank");
+
+        // Put the game inside that blank tab
+        w.document.write(`
+          <!doctype html>
+          <html>
+            <head><meta charset="utf-8"></head>
+            <body style="margin:0">
+              <iframe src="${gameUrl}" style="border:none;width:100vw;height:100vh;"></iframe>
+            </body>
+          </html>
+        `);
+        w.document.close();
+      }
+    </script>
+  </body>
+</html>
